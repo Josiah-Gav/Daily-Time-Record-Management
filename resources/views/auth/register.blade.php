@@ -29,13 +29,16 @@
                     <!-- Circular White Logo Badge -->
                     <a
                         href="/"
-                        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-4 border-clsu-yellow flex items-center justify-center p-4 transition-transform duration-150 hover:scale-105"
+                        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white flex items-center justify-center p-2.5 transition-transform duration-150 hover:scale-105"
                     >
-                        <img
-                            src="{{ Vite::asset('resources/images/Logo_Green.png') }}"
-                            alt="CLSU Green Logo"
-                            class="w-full h-full object-contain"
-                        />
+                        <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">
+                            <img
+                                src="{{ Vite::asset('resources/images/Logo_Green.png') }}"
+                                alt="CLSU Green Logo"
+                                class="w-full h-full object-contain"
+                                style="transform: scale(1.48) translateY(10%);"
+                            />
+                        </div>
                     </a>
 
                     <p class="mt-6 text-sm sm:text-base font-medium tracking-wide text-[#E3EFE6]">
@@ -81,7 +84,6 @@
                                 name="name"
                                 value="{{ old('name') }}"
                                 required
-                                autofocus
                                 autocomplete="name"
                                 placeholder="Juan Dela Cruz"
                                 class="block w-full px-3.5 py-2.5 bg-[#EAF0EC] border border-[#D4DFD7] rounded-md text-sm text-green-cobra placeholder-gray-400 focus:bg-white focus:border-clsu-green focus:ring-0 transition-colors duration-150"
@@ -95,6 +97,7 @@
                             @endif
                         </div>
 
+                        
                         <!-- Email Address -->
                         <div>
                             <label for="email" class="block text-xs font-bold text-green-cobra mb-1.5">
@@ -113,6 +116,32 @@
                             @if ($errors->has('email'))
                                 <ul class="mt-1.5 text-xs font-medium text-red-600 space-y-1">
                                     @foreach ($errors->get('email') as $message)
+                                        <li>{{ $message }}</li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                        </div>
+
+
+                        <!-- CLSU ID -->
+                        <div>
+                            <label for="clsu_id" class="block text-xs font-bold text-green-cobra mb-1.5">
+                                {{ __('CLSU ID') }}
+                            </label>
+                            <input
+                                id="clsu_id"
+                                type="text"
+                                name="clsu_id"
+                                value="{{ old('clsu_id') }}"
+                                required
+                                autofocus
+                                autocomplete="off"
+                                placeholder="20-2000"
+                                class="block w-full px-3.5 py-2.5 bg-[#EAF0EC] border border-[#D4DFD7] rounded-md text-sm text-green-cobra placeholder-gray-400 focus:bg-white focus:border-clsu-green focus:ring-0 transition-colors duration-150"
+                            />
+                            @if ($errors->has('clsu_id'))
+                                <ul class="mt-1.5 text-xs font-medium text-red-600 space-y-1">
+                                    @foreach ($errors->get('clsu_id') as $message)
                                         <li>{{ $message }}</li>
                                     @endforeach
                                 </ul>

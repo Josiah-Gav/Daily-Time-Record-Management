@@ -29,13 +29,16 @@
                     <!-- Circular White Logo Badge -->
                     <a
                         href="/"
-                        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-4 border-clsu-yellow flex items-center justify-center p-4 transition-transform duration-150 hover:scale-105"
+                        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white flex items-center justify-center p-2.5 transition-transform duration-150 hover:scale-105"
                     >
-                        <img
-                            src="{{ Vite::asset('resources/images/Logo_Green.png') }}"
-                            alt="CLSU Green Logo"
-                            class="w-full h-full object-contain"
-                        />
+                        <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">
+                            <img
+                                src="{{ Vite::asset('resources/images/Logo_Green.png') }}"
+                                alt="CLSU Green Logo"
+                                class="w-full h-full object-contain"
+                                style="transform: scale(1.48) translateY(10%);"
+                            />
+                        </div>
                     </a>
 
                     <p class="mt-6 text-sm sm:text-base font-medium tracking-wide text-[#E3EFE6]">

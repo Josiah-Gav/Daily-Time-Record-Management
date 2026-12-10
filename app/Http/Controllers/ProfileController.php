@@ -34,7 +34,14 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        $redirectRoute = match (parse_url(url()->previous(), PHP_URL_PATH)) {
+            '/ojt/profile' => 'ojt.profile',
+            '/admin/profile' => 'admin.profile',
+            '/staff/profile' => 'staff.profile',
+            default => 'profile.edit',
+        };
+
+        return Redirect::route($redirectRoute)->with('status', 'profile-updated');
     }
 
     /**
